@@ -47,6 +47,13 @@ void equipHatById(GameData& data, int idPilih);
 bool hapusHatById(GameData& data, int idHapus);
 void bersihkanHatList(GameData& data);
 
-
+MilestoneParent* createMilestoneParent(const string& nama, int minSkor);
+void initScoreMLL(GameData& data);
+MilestoneParent* tentukanMilestone(MilestoneParent* head, int skor);
+void insertRecordToMilestone(MilestoneParent* target, int idSesi, int skorAkhir, const string& namaHat);
+void catatHasilSesi(GameData& data, int skorAkhir);
+void tampilkanRiwayatMLL(MilestoneParent* head);
+void bersihkanRecords(ScoreRecord* head);
+void bersihkanMLL(MilestoneParent* head);
 
 #endif
