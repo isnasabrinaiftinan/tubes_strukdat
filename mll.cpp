@@ -24,3 +24,16 @@ void initScoreMLL(GameData& data) {
     data.nextSesiId = 1;
     data.bestScore = 0;
 }
+
+MilestoneParent* tentukanMilestone(MilestoneParent* head, int skor) {
+    MilestoneParent* curr = head;
+    MilestoneParent* terpilih = head;
+
+    while (curr != nullptr) {
+        if (skor >= curr->minSkor) {
+            terpilih = curr;
+        }
+        curr = curr->nextParent;
+    }
+    return terpilih;
+}
