@@ -37,3 +37,39 @@ MilestoneParent* tentukanMilestone(MilestoneParent* head, int skor) {
     }
     return terpilih;
 }
+
+void insertRecordToMilestone(MilestoneParent* target, int idSesi, int skorAkhir, const string namaHat) {
+    if (target == nullptr) {
+        return;
+    }
+
+    ScoreRecord* baru = new ScoreRecord;
+    baru->idSesi = idSesi;
+    baru->skorAkhir = skorAkhir;
+    baru->namaHat = namaHat;
+    baru->nextChild = nullptr;
+
+    if (target->firstChild == nullptr) {
+        target->firstChild = baru;
+    } else {
+        ScoreRecord* curr = target->firstChild;
+        while (curr->nextChild != nullptr) {
+            curr = curr->nextChild;
+        }
+        curr->nextChild = baru;
+    }
+}
+
+void catatHasilSesi(GameData& data, int skorAkhir) {
+    string hatAktif = "Tanpa Hat";
+    if (data.currentHat != nullptr) {
+        hatAktif = data.currentHat->namaHat;
+    }
+
+    MilestoneParent* target = tentukanMilestone(data.headMilestone, skorAkhir);
+    insertRecordToMilestone(target, data.nextSesiId++, skorAkhir, hatAktif);
+
+    if (skorAkhir > data.bestScore) {
+        data.bestScore = skorAkhir;
+    }
+}
