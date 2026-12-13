@@ -1,5 +1,5 @@
-#ifndef BIRDY_ADT_H
-#define BIRDY_ADT_H
+#ifndef BIRDY_H
+#define BIRDY_H
 #include <string>
 
 using namespace std;
@@ -26,8 +26,8 @@ struct MilestoneParent {
 };
 
 struct GameData {
-    Hat* headHat;
-    Hat* tailHat;
+    Hat* firstHat;
+    Hat* lastHat;
     Hat* currentHat;
     int nextHatId;
 
@@ -36,21 +36,19 @@ struct GameData {
     int bestScore;
 };
 
-
-void initHatList(GameData& data);
-Hat* createHatNode(int id, const string& nama);
-void insertLastHat(GameData& data, const string& nama);
-void tampilkanSemuaHat(const GameData& data);
-Hat* cariHatById(const GameData& data, int idCari);
+void createHatList(GameData& data);
+Hat* createHatNode(int id, string nama);
+void insertLastHat(GameData& data, string nama);
+void tampilkanSemuaHat(GameData& data);
+Hat* cariHatById(GameData& data, int idCari);
 void geserHat(GameData& data, int arah);
-void equipHatById(GameData& data, int idPilih);
 bool hapusHatById(GameData& data, int idHapus);
 void bersihkanHatList(GameData& data);
 
-MilestoneParent* createMilestoneParent(const string& nama, int minSkor);
-void initScoreMLL(GameData& data);
+MilestoneParent* createMilestoneParent(string nama, int minSkor);
+void createScoreList(GameData& data);
 MilestoneParent* tentukanMilestone(MilestoneParent* head, int skor);
-void insertRecordToMilestone(MilestoneParent* target, int idSesi, int skorAkhir, const string& namaHat);
+void insertRecordToMilestone(MilestoneParent* target, int idSesi, int skorAkhir, string namaHat);
 void catatHasilSesi(GameData& data, int skorAkhir);
 void tampilkanRiwayatMLL(MilestoneParent* head);
 void bersihkanRecords(ScoreRecord* head);
