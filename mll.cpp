@@ -73,3 +73,23 @@ void catatHasilSesi(GameData& data, int skorAkhir) {
         data.bestScore = skorAkhir;
     }
 }
+
+void tampilkanRiwayatMLL(MilestoneParent* head) {
+    cout << "\n=== RIWAYAT SKOR BERDASARKAN MILESTONE ===\n";
+    MilestoneParent* parentCurr = head;
+    while (parentCurr != nullptr) {
+        cout << "\n[" << parentCurr->namaMilestone << "]\n";
+        ScoreRecord* childCurr = parentCurr->firstChild;
+        if (childCurr == nullptr) {
+            cout << "  (Belum ada sesi)\n";
+        } else {
+            while (childCurr != nullptr) {
+                cout << "  - Sesi #" << childCurr->idSesi
+                     << " | Skor: " << childCurr->skorAkhir
+                     << " | Hat: " << childCurr->namaHat << "\n";
+                childCurr = childCurr->nextChild;
+            }
+        }
+        parentCurr = parentCurr->nextParent;
+    }
+}
