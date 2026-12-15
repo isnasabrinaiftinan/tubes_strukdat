@@ -32,3 +32,45 @@ int main() {
         cout << "0. Keluar\n";
         cout << "Pilih menu: ";
         cin >> pilihan;
+         if (pilihan == 1) {
+            tampilkanSemuaHat(game);
+        } else if (pilihan == 2) {
+            string namaBaru;
+            cout << "Masukkan nama hat (pakai underscore): ";
+            cin >> namaBaru;
+            insertLastHat(game, namaBaru);
+            cout << "Hat berhasil ditambahkan.\n";
+        } else if (pilihan == 3) {
+            int arah;
+            cout << "Ketik -1 untuk kiri, 1 untuk kanan: ";
+            cin >> arah;
+            geserHat(game, arah);
+        } else if (pilihan == 4) {
+            int id;
+            cout << "Masukkan ID hat yang ingin dihapus: ";
+            cin >> id;
+            if (hapusHatById(game, id)) {
+                cout << "Hat berhasil dihapus.\n";
+            } else {
+                cout << "Hat tidak ditemukan.\n";
+            }
+        } else if (pilihan == 5) {
+            int skor;
+            cout << "Masukkan skor akhir sesi: ";
+            cin >> skor;
+            catatHasilSesi(game, skor);
+            cout << "Skor sesi berhasil dicatat!\n";
+        } else if (pilihan == 6) {
+            tampilkanRiwayatMLL(game.headMilestone);
+        } else if (pilihan == 0) {
+            cout << "Membersihkan memori dan keluar...\n";
+        } else {
+            cout << "Pilihan tidak valid.\n";
+        }
+    }
+
+    bersihkanHatList(game);
+    bersihkanMLL(game.headMilestone);
+
+    return 0;
+}
