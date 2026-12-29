@@ -1,9 +1,9 @@
 #include <iostream>
-#include "birdy_adt.h"
+#include "birdy.h"
 
 using namespace std;
 
-MilestoneParent* createMilestoneParent(const string& nama, int minSkor) {
+MilestoneParent* createMilestoneParent( string nama, int minSkor) {
     MilestoneParent* baru = new MilestoneParent;
     baru->namaMilestone = nama;
     baru->minSkor = minSkor;
@@ -12,7 +12,7 @@ MilestoneParent* createMilestoneParent(const string& nama, int minSkor) {
     return baru;
 }
 
-void initScoreMLL(GameData& data) {
+void createScoreList(GameData &data) {
     MilestoneParent* tierBronze = createMilestoneParent("Bronze (Skor 0 - 9)", 0);
     MilestoneParent* tierSilver = createMilestoneParent("Silver (Skor 10 - 24)", 10);
     MilestoneParent* tierGold = createMilestoneParent("Gold (Skor 25+)", 25);
@@ -38,7 +38,7 @@ MilestoneParent* tentukanMilestone(MilestoneParent* head, int skor) {
     return terpilih;
 }
 
-void insertRecordToMilestone(MilestoneParent* target, int idSesi, int skorAkhir, const string namaHat) {
+void insertRecordToMilestone(MilestoneParent* target, int idSesi, int skorAkhir, string namaHat) {
     if (target == nullptr) {
         return;
     }
@@ -91,5 +91,24 @@ void tampilkanRiwayatMLL(MilestoneParent* head) {
             }
         }
         parentCurr = parentCurr->nextParent;
+    }
+}
+
+void bersihkanRecords(ScoreRecord* head) {
+    ScoreRecord* curr = head;
+    while (curr != nullptr) {
+        ScoreRecord* temp = curr->nextChild;
+        delete curr;
+        curr = temp;
+    }
+}
+
+void bersihkanMLL(MilestoneParent* head) {
+    MilestoneParent* curr = head;
+    while (curr != nullptr) {
+        MilestoneParent* temp = curr->nextParent;
+        bersihkanRecords(curr->firstChild);
+        delete curr;
+        curr = temp;
     }
 }
